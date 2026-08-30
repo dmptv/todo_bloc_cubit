@@ -1,10 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
-import '../../history/widgets/history_panel.dart';
-import '../../world_clock/cubit/world_clock_cubit.dart';
-import '../../world_clock/services/time_api_client.dart';
-import '../../world_clock/widgets/world_clock_panel.dart';
 import '../widgets/filter_chips.dart';
 import '../widgets/search_field.dart';
 import '../widgets/todo_input.dart';
@@ -22,22 +18,12 @@ class TodoScreen extends StatelessWidget {
           IconButton(
             icon: const Icon(Icons.public),
             tooltip: 'World clock',
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(
-                builder: (_) => BlocProvider(
-                  create: (_) => WorldClockCubit(TimeApiClient())
-                    ..loadTimes(),
-                  child: const WorldClockPanel(),
-                ),
-              ),
-            ),
+            onPressed: () => context.push('/world-clock'),
           ),
           IconButton(
             icon: const Icon(Icons.history),
             tooltip: 'History',
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(builder: (_) => const HistoryPanel()),
-            ),
+            onPressed: () => context.push('/history'),
           ),
         ],
       ),

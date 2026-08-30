@@ -5,10 +5,13 @@ import '../features/history/bloc/history_bloc.dart';
 import '../features/history/bloc/history_event.dart';
 import '../features/todo/bloc/search_bloc.dart';
 import '../features/todo/cubit/todo_cubit.dart';
-import '../features/todo/screens/todo_screen.dart';
+import '../features/todo/services/todo_repository.dart';
+import 'router.dart';
 
 class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+  const MyApp({required this.todoRepository, super.key});
+
+  final TodoRepository todoRepository;
 
   @override
   Widget build(BuildContext context) {
@@ -21,16 +24,17 @@ class MyApp extends StatelessWidget {
         // wiring shows how a Cubit and a BLoC compose in one app.
         BlocProvider<TodoCubit>(
           create: (context) => TodoCubit(
+            repository: todoRepository,
             onAction: (description) => context
                 .read<HistoryBloc>()
                 .add(HistoryEvent.entryAdded(description)),
           ),
         ),
       ],
-      child: MaterialApp(
+      child: MaterialApp.router(
         title: 'Todo: Bloc + Cubit',
         theme: ThemeData(colorSchemeSeed: Colors.teal, useMaterial3: true),
-        home: const TodoScreen(),
+        routerConfig: appRouter,
       ),
     );
   }
