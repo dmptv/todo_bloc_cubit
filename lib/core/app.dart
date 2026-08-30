@@ -32,7 +32,7 @@ class MyApp extends StatelessWidget {
         ),
       ],
       child: MaterialApp.router(
-        title: 'Todo: Bloc + Cubit',
+        title: 'Todo',
         theme: ThemeData(colorSchemeSeed: Colors.teal, useMaterial3: true),
         routerConfig: appRouter,
       ),

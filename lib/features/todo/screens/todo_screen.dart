@@ -13,7 +13,7 @@ class TodoScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Todo (Cubit) + History (Bloc)'),
+        title: const Text('Todo'),
         actions: [
           IconButton(
             icon: const Icon(Icons.category_outlined),
