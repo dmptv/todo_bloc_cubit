@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../bloc/search/search_bloc.dart';
+import '../bloc/search_bloc.dart';
 import '../cubit/todo_cubit.dart';
 import '../cubit/todo_state.dart';
 

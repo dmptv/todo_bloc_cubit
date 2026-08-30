@@ -1,6 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
-import '../../models/history_entry.dart';
+import '../models/history_entry.dart';
 
 part 'history_state.freezed.dart';
 

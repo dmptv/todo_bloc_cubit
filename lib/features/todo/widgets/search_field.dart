@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../bloc/search/search_bloc.dart';
-import '../bloc/search/search_event.dart';
+import '../bloc/search_bloc.dart';
+import '../bloc/search_event.dart';
 
 class SearchField extends StatelessWidget {
   const SearchField({super.key});

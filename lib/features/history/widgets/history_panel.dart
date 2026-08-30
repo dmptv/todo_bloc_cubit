@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../bloc/history/history_bloc.dart';
-import '../bloc/history/history_event.dart';
-import '../bloc/history/history_state.dart';
+import '../bloc/history_bloc.dart';
+import '../bloc/history_event.dart';
+import '../bloc/history_state.dart';
 
 class HistoryPanel extends StatelessWidget {
   const HistoryPanel({super.key});

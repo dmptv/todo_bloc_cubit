@@ -1,7 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:uuid/uuid.dart';
 
-import '../../models/history_entry.dart';
+import '../models/history_entry.dart';
 import 'history_event.dart';
 import 'history_state.dart';
 
