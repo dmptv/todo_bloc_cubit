@@ -16,6 +16,11 @@ class TodoScreen extends StatelessWidget {
         title: const Text('Todo (Cubit) + History (Bloc)'),
         actions: [
           IconButton(
+            icon: const Icon(Icons.category_outlined),
+            tooltip: 'Categories',
+            onPressed: () => context.push('/categories'),
+          ),
+          IconButton(
             icon: const Icon(Icons.public),
             tooltip: 'World clock',
             onPressed: () => context.push('/world-clock'),

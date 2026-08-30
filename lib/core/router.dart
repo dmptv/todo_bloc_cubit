@@ -2,6 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import '../features/history/widgets/history_panel.dart';
+import '../features/todo/screens/categories_screen.dart';
 import '../features/todo/screens/todo_screen.dart';
 import '../features/world_clock/cubit/world_clock_cubit.dart';
 import '../features/world_clock/services/time_api_client.dart';
@@ -16,6 +17,10 @@ final appRouter = GoRouter(
         GoRoute(
           path: 'history',
           builder: (context, state) => const HistoryPanel(),
+        ),
+        GoRoute(
+          path: 'categories',
+          builder: (context, state) => const CategoriesScreen(),
         ),
         GoRoute(
           path: 'world-clock',

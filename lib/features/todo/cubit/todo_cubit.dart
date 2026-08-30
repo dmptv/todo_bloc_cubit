@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:uuid/uuid.dart';
 
@@ -17,11 +19,14 @@ class TodoCubit extends Cubit<TodoState> {
   final void Function(String action) onAction;
 
   final _uuid = const Uuid();
+  final _random = Random();
 
   void addTodo(String title) {
     final trimmed = title.trim();
     if (trimmed.isEmpty) return;
-    final todo = Todo(id: _uuid.v4(), title: trimmed);
+    final category =
+        TodoCategory.values[_random.nextInt(TodoCategory.values.length)];
+    final todo = Todo(id: _uuid.v4(), title: trimmed, category: category);
     _emitAndPersist(state.copyWith(todos: [...state.todos, todo]));
     onAction('Added "${todo.title}"');
   }

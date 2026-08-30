@@ -19,6 +19,7 @@ final _privateConstructorUsedError = UnsupportedError(
 mixin _$Todo {
   String get id => throw _privateConstructorUsedError;
   String get title => throw _privateConstructorUsedError;
+  TodoCategory get category => throw _privateConstructorUsedError;
   bool get completed => throw _privateConstructorUsedError;
 
   /// Create a copy of Todo
@@ -32,7 +33,7 @@ abstract class $TodoCopyWith<$Res> {
   factory $TodoCopyWith(Todo value, $Res Function(Todo) then) =
       _$TodoCopyWithImpl<$Res, Todo>;
   @useResult
-  $Res call({String id, String title, bool completed});
+  $Res call({String id, String title, TodoCategory category, bool completed});
 }
 
 /// @nodoc
@@ -52,6 +53,7 @@ class _$TodoCopyWithImpl<$Res, $Val extends Todo>
   $Res call({
     Object? id = null,
     Object? title = null,
+    Object? category = null,
     Object? completed = null,
   }) {
     return _then(
@@ -64,6 +66,10 @@ class _$TodoCopyWithImpl<$Res, $Val extends Todo>
                 ? _value.title
                 : title // ignore: cast_nullable_to_non_nullable
                       as String,
+            category: null == category
+                ? _value.category
+                : category // ignore: cast_nullable_to_non_nullable
+                      as TodoCategory,
             completed: null == completed
                 ? _value.completed
                 : completed // ignore: cast_nullable_to_non_nullable
@@ -82,7 +88,7 @@ abstract class _$$TodoImplCopyWith<$Res> implements $TodoCopyWith<$Res> {
   ) = __$$TodoImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({String id, String title, bool completed});
+  $Res call({String id, String title, TodoCategory category, bool completed});
 }
 
 /// @nodoc
@@ -99,6 +105,7 @@ class __$$TodoImplCopyWithImpl<$Res>
   $Res call({
     Object? id = null,
     Object? title = null,
+    Object? category = null,
     Object? completed = null,
   }) {
     return _then(
@@ -111,6 +118,10 @@ class __$$TodoImplCopyWithImpl<$Res>
             ? _value.title
             : title // ignore: cast_nullable_to_non_nullable
                   as String,
+        category: null == category
+            ? _value.category
+            : category // ignore: cast_nullable_to_non_nullable
+                  as TodoCategory,
         completed: null == completed
             ? _value.completed
             : completed // ignore: cast_nullable_to_non_nullable
@@ -126,6 +137,7 @@ class _$TodoImpl implements _Todo {
   const _$TodoImpl({
     required this.id,
     required this.title,
+    required this.category,
     this.completed = false,
   });
 
@@ -134,12 +146,14 @@ class _$TodoImpl implements _Todo {
   @override
   final String title;
   @override
+  final TodoCategory category;
+  @override
   @JsonKey()
   final bool completed;
 
   @override
   String toString() {
-    return 'Todo(id: $id, title: $title, completed: $completed)';
+    return 'Todo(id: $id, title: $title, category: $category, completed: $completed)';
   }
 
   @override
@@ -149,12 +163,14 @@ class _$TodoImpl implements _Todo {
             other is _$TodoImpl &&
             (identical(other.id, id) || other.id == id) &&
             (identical(other.title, title) || other.title == title) &&
+            (identical(other.category, category) ||
+                other.category == category) &&
             (identical(other.completed, completed) ||
                 other.completed == completed));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, id, title, completed);
+  int get hashCode => Object.hash(runtimeType, id, title, category, completed);
 
   /// Create a copy of Todo
   /// with the given fields replaced by the non-null parameter values.
@@ -169,6 +185,7 @@ abstract class _Todo implements Todo {
   const factory _Todo({
     required final String id,
     required final String title,
+    required final TodoCategory category,
     final bool completed,
   }) = _$TodoImpl;
 
@@ -176,6 +193,8 @@ abstract class _Todo implements Todo {
   String get id;
   @override
   String get title;
+  @override
+  TodoCategory get category;
   @override
   bool get completed;
 
