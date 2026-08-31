@@ -24,9 +24,7 @@ class TodoRepository {
             id: e['id'] as String,
             title: e['title'] as String,
             completed: e['completed'] as bool,
-            category: TodoCategory.values.byName(
-              e['category'] as String? ?? TodoCategory.a.name,
-            ),
+            category: TodoCategory.values.byName(e['category'] as String),
           ),
         )
         .toList();
